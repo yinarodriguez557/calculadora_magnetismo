@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Calculadora de Magnetismo{% endblock %}</title>
+    <style>
+        :root {
+            --primario: #1e3a8a;
+            --acento: #2563eb;
+            --acento-hover: #1d4ed8;
+            --fondo: #f1f5f9;
+            --tarjeta: #ffffff;
+            --texto: #1e293b;
+            --muted: #64748b;
+            --borde: #cbd5e1;
+            --exito-bg: #eff6ff;
+            --error-bg: #fef2f2;
+            --error-borde: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--fondo);
+            color: var(--texto);
+            line-height: 1.5;
+        }
+
+        header {
+            background-color: var(--primario);
+            color: #ffffff;
+            padding: 14px 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .nav-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: 0.2px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: background-color 0.2s ease;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+        }
+
+        nav a.activo {
+            background-color: var(--acento);
+            color: #ffffff;
+        }
+
+        main {
+            max-width: 960px;
+            margin: 30px auto;
+            padding: 0 18px 40px;
+        }
+
+        .card {
+            background: var(--tarjeta);
+            border-radius: 12px;
+            padding: 26px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 1.55rem;
+            color: var(--primario);
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            color: var(--primario);
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 5px;
+            border: 1px solid var(--borde);
+            border-radius: 7px;
+            font-size: 0.95rem;
+            background: #fff;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: var(--acento);
+            color: #ffffff;
+            border: none;
+            border-radius: 7px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: var(--acento-hover);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+        }
+
+        .resultado-box {
+            margin-top: 20px;
+            padding: 16px;
+            background-color: var(--exito-bg);
+            border-left: 4px solid var(--acento);
+            border-radius: 6px;
+        }
+
+        .resultado-valor {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primario);
+        }
+
+        .detalle {
+            margin-top: 6px;
+            font-family: Consolas, monospace;
+            font-size: 0.88rem;
+            color: #334155;
+        }
+
+        .error-box {
+            margin-top: 20px;
+            padding: 14px;
+            background-color: var(--error-bg);
+            border-left: 4px solid var(--error-borde);
+            border-radius: 6px;
+            color: #991b1b;
+            font-weight: 600;
+        }
+
+        .formula-pill {
+            display: inline-block;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-family: Consolas, monospace;
+            font-size: 0.92rem;
+            margin: 6px 0 10px;
+            color: #0f172a;
+        }
+    </style>
+
+    <script>
+    window.MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        }
+    };
+    </script>
+
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <header>
+        <div class="nav-inner">
+            <div class="brand">Calculadora de electromagnetismo</div>
+            <nav>
+                <a href="{{ url_for('index') }}" class="{% if active_page == 'calculadora' %}activo{% endif %}">Calculadora</a>
+                <a href="{{ url_for('teoria') }}" class="{% if active_page == 'teoria' %}activo{% endif %}">Ecuaciones y Teoría</a>
+                <a href="{{ url_for('nosotros') }}" class="{% if active_page == 'nosotros' %}activo{% endif %}">Sobre Nosotros</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
