@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Ecuaciones y Teoría — Magnetismo{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Ecuaciones y Teoría del Magnetismo</h1>
+    <p style="color: var(--muted);">
+        Síntesis de los temas trabajados en clase: Fuerza de Lorentz, Ley de Biot-Savart, Ley de Ampère e Inducción de Faraday-Lenz.
+    </p>
+</div>
+
+<div class="card">
+    <h2>1. Fuerza Magnética y Fuerza de Lorentz (Cargas Puntuales y Corrientes)</h2>
+    <p>Una carga puntual $q$ moviéndose con velocidad $\vec{v}$ en presencia de un campo magnético $\vec{B}$ experimenta una fuerza perpendicular tanto a $\vec{v}$ como a $\vec{B}$ (regla de la mano derecha).</p>
+    <div class="formula-pill">F = q (v × B)   |   Magnitud: F = |q| v B sin(θ)</div>
+    <p>Cuando la fuerza magnética actúa como fuerza centrípeta sobre una carga en campo uniforme perpendicular ($F = \frac{mv^2}{r}$), describe una trayectoria circular de radio $r = \frac{mv}{|q|B}$.</p>
+    <div class="formula-pill">Elemento de corriente: dF = i (dl × B)</div>
+</div>
+
+<div class="card">
+    <h2>2. Ley de Biot-Savart</h2>
+    <p>Relaciona el campo magnético generado por cargas en movimiento o por elementos de corriente $i\,d\vec{l}$ en un punto de observación $\vec{r}$ respecto a la posición de la fuente $\vec{r}'$.</p>
+    <div class="formula-pill">Carga puntual: B⃗ = (μ₀ q / 4π) · [ v⃗ × (r⃗ - r⃗') / |r⃗ - r⃗'|³ ]   |   μ₀ = 4π × 10⁻⁷ T·m/A</div>
+    <div class="formula-pill">Corrientes: dB⃗ = (μ₀ i / 4π) · [ dl⃗ × (r⃗ - r⃗') / |r⃗ - r⃗'|³ ]</div>
+    <p>En una espira circular de radio $R$ con corriente $i$ (o $N$ espiras), el campo sobre su eje a distancia $z$ del centro es:</p>
+    <div class="formula-pill">B_eje = (μ₀ N i R²) / [ 2 (R² + z²)^(3/2) ]   |   En el centro (z = 0): B = μ₀ N i / (2R)</div>
+</div>
+
+<div class="card">
+    <h2>3. Ley de Ampère</h2>
+    <p>La circulación del campo magnético a lo largo de una trayectoria cerrada es proporcional a la corriente neta encerrada $i_{\text{enc}}$ por dicha trayectoria:</p>
+    <div class="formula-pill">∮ B⃗ · dl⃗ = μ₀ i_enc</div>
+    <p>Para un conductor rectilíneo muy largo que transporta corriente $i$, a distancia radial $r$:</p>
+    <div class="formula-pill">B = μ₀ i / (2π r)   (tangencial a circunferencias concéntricas)</div>
+    <p>En el interior de un cable cilíndrico de radio $a$ con densidad de corriente uniforme $J = i / (\pi a^2)$, para $r < a$ se tiene $i_{\text{enc}} = i \frac{r^2}{a^2}$.</p>
+</div>
+
+<div class="card">
+    <h2>4. Flujo Magnético y Ley de Inducción de Faraday-Lenz</h2>
+    <p>El flujo magnético $\Phi$ mide las líneas de campo que atraviesan una superficie:</p>
+    <div class="formula-pill">Φ = ∫ B⃗ · dA⃗   |   Campo uniforme: Φ = B A cos(θ)</div>
+    <p>La Ley de Faraday establece que un cambio en el flujo magnético en el tiempo induce una fuerza electromotriz (FEM), y la Ley de Lenz indica que se opone al cambio de flujo que la produce:</p>
+    <div class="formula-pill">ε = - dΦ / dt   |   FEM media: |ε| = N |ΔΦ| / Δt</div>
+</div>
+{% endblock %}
