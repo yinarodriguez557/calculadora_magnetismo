@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+{% block title %}Calculadora — Magnetismo{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 660px; margin: 0 auto;">
+    <h1>Calculadora de Magnetismo</h1>
+    <p style="color: var(--muted); margin-top: -6px;">
+        Selecciona el modelo físico y qué variable deseas despejar. Puedes usar notación científica (ej. <code>1.6e-19</code>).
+    </p>
+
+    <form method="POST" id="calcForm">
+        <label for="tema">Tema / Ecuación:</label>
+        <select name="tema" id="tema" onchange="actualizarFormulario()">
+            <option value="lorentz_magnitud" {% if tema == 'lorentz_magnitud' %}selected{% endif %}>
+                Fuerza de Lorentz — Magnitud (F = |q| v B sin θ)
+            </option>
+            <option value="lorentz_vector" {% if tema == 'lorentz_vector' %}selected{% endif %}>
+                Fuerza de Lorentz — Vectorial 3D (F = q (v × B))
+            </option>
+            <option value="biot_carga" {% if tema == 'biot_carga' %}selected{% endif %}>
+                Biot-Savart — Carga puntual (B = μ₀|q|v sin θ / 4πr²)
+            </option>
+            <option value="alambre_largo" {% if tema == 'alambre_largo' %}selected{% endif %}>
+                Alambre recto largo — Biot-Savart / Ampère (B = μ₀I / 2πr)
+            </option>
+            <option value="espira_eje" {% if tema == 'espira_eje' %}selected{% endif %}>
+                Espira circular — Campo en su eje (B = μ₀NIR² / 2(R²+z²)^(3/2))
+            </option>
+            <option value="faraday" {% if tema == 'faraday' %}selected{% endif %}>
+                Ley de Faraday — FEM media (|ε| = N |ΔΦ| / Δt)
+            </option>
+        </select>
+
+        <div id="bloque-incognita">
+            <label for="incognita">Variable a hallar:</label>
+            <select name="incognita" id="incognita" onchange="actualizarCampos()"></select>
+        </div>
+
+        <!-- 1. Lorentz Magnitud -->
+        <div id="form-lorentz_magnitud" class="bloque-tema" style="display:none;">
+            <div class="grid-2">
+                <div class="campo-var" data-var="F">
+                    <label>Fuerza F (N):</label>
+                    <input type="number" step="any" name="F" value="{{ valores.get('F', '') }}" placeholder="Ej: 1.6e-13">
+                </div>
+                <div class="campo-var" data-var="q">
+                    <label>Carga q (C):</label>
+                    <input type="number" step="any" name="q" value="{{ valores.get('q', '') }}" placeholder="Ej: 1.6e-19">
+                </div>
+                <div class="campo-var" data-var="v">
+                    <label>Velocidad v (m/s):</label>
+                    <input type="number" step="any" name="v" value="{{ valores.get('v', '') }}" placeholder="Ej: 2.5e6">
+                </div>
+                <div class="campo-var" data-var="B">
+                    <label>Campo magnético B (T):</label>
+                    <input type="number" step="any" name="B" value="{{ valores.get('B', '') }}" placeholder="Ej: 0.5">
+                </div>
+                <div class="campo-var" data-var="ang">
+                    <label>Ángulo θ entre v y B (°):</label>
+                    <input type="number" step="any" name="ang" value="{{ valores.get('ang', '90') }}" placeholder="Ej: 90">
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Lorentz Vectorial 3D -->
+        <div id="form-lorentz_vector" class="bloque-tema" style="display:none;">
+            <label>Carga q (C):</label>
+            <input type="number" step="any" name="q" value="{{ valores.get('q', '') }}" placeholder="Ej: -1.24e-8">
+
+            <label>Velocidad v (m/s) en componentes î, ĵ, k̂:</label>
+            <div class="grid-3">
+                <input type="number" step="any" name="vx" value="{{ valores.get('vx', '') }}" placeholder="vx (î)">
+                <input type="number" step="any" name="vy" value="{{ valores.get('vy', '') }}" placeholder="vy (ĵ)">
+                <input type="number" step="any" name="vz" value="{{ valores.get('vz', '0') }}" placeholder="vz (k̂)">
+            </div>
+
+            <label>Campo magnético B (T) en componentes î, ĵ, k̂:</label>
+            <div class="grid-3">
+                <input type="number" step="any" name="bx" value="{{ valores.get('bx', '') }}" placeholder="Bx (î)">
+                <input type="number" step="any" name="by" value="{{ valores.get('by', '0') }}" placeholder="By (ĵ)">
+                <input type="number" step="any" name="bz" value="{{ valores.get('bz', '0') }}" placeholder="Bz (k̂)">
+            </div>
+        </div>
+
+        <!-- 3. Biot-Savart Carga Puntual -->
+        <div id="form-biot_carga" class="bloque-tema" style="display:none;">
+            <div class="grid-2">
+                <div class="campo-var" data-var="B">
+                    <label>Campo magnético B (T):</label>
+                    <input type="number" step="any" name="B" value="{{ valores.get('B', '') }}" placeholder="Ej: 1e-12">
+                </div>
+                <div class="campo-var" data-var="q">
+                    <label>Carga q (C):</label>
+                    <input type="number" step="any" name="q" value="{{ valores.get('q', '') }}" placeholder="Ej: 1.6e-19">
+                </div>
+                <div class="campo-var" data-var="v">
+                    <label>Velocidad v (m/s):</label>
+                    <input type="number" step="any" name="v" value="{{ valores.get('v', '') }}" placeholder="Ej: 1e6">
+                </div>
+                <div class="campo-var" data-var="r">
+                    <label>Distancia r (m):</label>
+                    <input type="number" step="any" name="r" value="{{ valores.get('r', '') }}" placeholder="Ej: 0.1">
+                </div>
+                <div class="campo-var" data-var="ang">
+                    <label>Ángulo θ entre v y r (°):</label>
+                    <input type="number" step="any" name="ang" value="{{ valores.get('ang', '90') }}" placeholder="Ej: 90">
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Alambre Recto Largo -->
+        <div id="form-alambre_largo" class="bloque-tema" style="display:none;">
+            <div class="grid-2">
+                <div class="campo-var" data-var="B">
+                    <label>Campo magnético B (T):</label>
+                    <input type="number" step="any" name="B" value="{{ valores.get('B', '') }}" placeholder="Ej: 4e-5">
+                </div>
+                <div class="campo-var" data-var="I">
+                    <label>Corriente I (A):</label>
+                    <input type="number" step="any" name="I" value="{{ valores.get('I', '') }}" placeholder="Ej: 10">
+                </div>
+                <div class="campo-var" data-var="r">
+                    <label>Distancia radial r (m):</label>
+                    <input type="number" step="any" name="r" value="{{ valores.get('r', '') }}" placeholder="Ej: 0.05">
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Espira Circular en su Eje -->
+        <div id="form-espira_eje" class="bloque-tema" style="display:none;">
+            <div class="grid-2">
+                <div>
+                    <label>Número de espiras N:</label>
+                    <input type="number" step="any" name="N" value="{{ valores.get('N', '1') }}" placeholder="Ej: 1">
+                </div>
+                <div>
+                    <label>Corriente I (A):</label>
+                    <input type="number" step="any" name="I" value="{{ valores.get('I', '') }}" placeholder="Ej: 3">
+                </div>
+                <div>
+                    <label>Radio R (m):</label>
+                    <input type="number" step="any" name="R" value="{{ valores.get('R', '') }}" placeholder="Ej: 0.1">
+                </div>
+                <div>
+                    <label>Distancia axial z (m):</label>
+                    <input type="number" step="any" name="z" value="{{ valores.get('z', '0') }}" placeholder="0 en el centro">
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Ley de Faraday -->
+        <div id="form-faraday" class="bloque-tema" style="display:none;">
+            <div class="grid-2">
+                <div class="campo-var" data-var="eps">
+                    <label>FEM inducida |ε| (V):</label>
+                    <input type="number" step="any" name="eps" value="{{ valores.get('eps', '') }}" placeholder="Ej: 0.01">
+                </div>
+                <div class="campo-var" data-var="N">
+                    <label>Número de espiras N:</label>
+                    <input type="number" step="any" name="N" value="{{ valores.get('N', '1') }}" placeholder="Ej: 1">
+                </div>
+                <div class="campo-var" data-var="dphi">
+                    <label>Cambio de flujo ΔΦ (Wb):</label>
+                    <input type="number" step="any" name="dphi" value="{{ valores.get('dphi', '') }}" placeholder="Ej: 0.05">
+                </div>
+                <div class="campo-var" data-var="dt">
+                    <label>Intervalo de tiempo Δt (s):</label>
+                    <input type="number" step="any" name="dt" value="{{ valores.get('dt', '') }}" placeholder="Ej: 0.5">
+                </div>
+            </div>
+        </div>
+
+        <button type="submit">Calcular</button>
+    </form>
+
+    {% if error %}
+    <div class="error-box">{{ error }}</div>
+    {% endif %}
+
+    {% if resultado %}
+    <div class="resultado-box">
+        <div class="resultado-valor">{{ resultado }}</div>
+        {% if detalle %}
+        <div class="detalle">{{ detalle }}</div>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    const opcionesPorTema = {
+        lorentz_magnitud: [
+            { val: "F", txt: "Fuerza magnética (F)" },
+            { val: "q", txt: "Magnitud de carga (|q|)" },
+            { val: "v", txt: "Rapidez (v)" },
+            { val: "B", txt: "Campo magnético (B)" },
+            { val: "ang", txt: "Ángulo (θ)" }
+        ],
+        biot_carga: [
+            { val: "B", txt: "Campo magnético (B)" },
+            { val: "r", txt: "Distancia (r)" },
+            { val: "v", txt: "Rapidez (v)" }
+        ],
+        alambre_largo: [
+            { val: "B", txt: "Campo magnético (B)" },
+            { val: "I", txt: "Corriente (I)" },
+            { val: "r", txt: "Distancia (r)" }
+        ],
+        faraday: [
+            { val: "eps", txt: "FEM inducida (|ε|)" },
+            { val: "dphi", txt: "Cambio de flujo (|ΔΦ|)" },
+            { val: "dt", txt: "Intervalo de tiempo (Δt)" }
+        ]
+    };
+
+    const incognitaInicial = "{{ incognita }}";
+
+    function actualizarFormulario() {
+        const tema = document.getElementById("tema").value;
+        document.querySelectorAll(".bloque-tema").forEach(el => el.style.display = "none");
+        document.getElementById("form-" + tema).style.display = "block";
+
+        const bloqueInc = document.getElementById("bloque-incognita");
+        const selectInc = document.getElementById("incognita");
+
+        if (opcionesPorTema[tema]) {
+            bloqueInc.style.display = "block";
+            const previa = selectInc.value || incognitaInicial;
+            selectInc.innerHTML = "";
+            opcionesPorTema[tema].forEach(op => {
+                const opt = document.createElement("option");
+                opt.value = op.val;
+                opt.textContent = op.txt;
+                if (op.val === previa) opt.selected = true;
+                selectInc.appendChild(opt);
+            });
+        } else {
+            bloqueInc.style.display = "none";
+        }
+
+        actualizarCampos();
+    }
+
+    function actualizarCampos() {
+        const tema = document.getElementById("tema").value;
+        const inc = document.getElementById("incognita").value;
+        const formActivo = document.getElementById("form-" + tema);
+        if (!formActivo) return;
+
+        formActivo.querySelectorAll(".campo-var").forEach(div => {
+            const v = div.getAttribute("data-var");
+            const input = div.querySelector("input");
+            if (opcionesPorTema[tema] && v === inc) {
+                div.style.display = "none";
+                if (input) input.disabled = true;
+            } else {
+                div.style.display = "block";
+                if (input) input.disabled = false;
+            }
+        });
+    }
+
+    window.addEventListener("DOMContentLoaded", actualizarFormulario);
+</script>
+{% endblock %}
