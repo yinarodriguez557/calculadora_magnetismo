@@ -93,7 +93,8 @@ def index():
 
             # --- 2. FUERZA DE LORENTZ VECTORIAL 3D: F = q * (v x B) ---
             elif tema == "lorentz_vector":
-                q = parse_float(request.form, "q", "carga q (C)")
+                q_field = "q_vec" if "q_vec" in request.form else "q"
+                q = parse_float(request.form, q_field, "carga q (C)")
                 vx = parse_float(request.form, "vx", "vx (m/s)")
                 vy = parse_float(request.form, "vy", "vy (m/s)")
                 vz = parse_float(request.form, "vz", "vz (m/s)")
@@ -110,10 +111,10 @@ def index():
                 resultado = f"F = ({fx:.4e} î + {fy:.4e} ĵ + {fz:.4e} k̂) N  |  |F| = {mag_f:.4e} N"
                 detalle = "F = q · (v × B)"
 
-            #  3. BIOT-SAVART CARGA PUNTUAL: B = (mu_0 * |q| * v * sin(theta)) / (4 * pi * r^2) 
+            # --- 3. BIOT-SAVART CARGA PUNTUAL: B = (mu_0 * |q| * v * sin(theta)) / (4 * pi * r^2) ---
             elif tema == "biot_carga":
                 if incognita == "B":
-                    q = parse_float(request.form, "q", "carga q (C)")
+                    q = parse_float(request.form, "q_biot", "carga q (C)")
                     v = parse_float(request.form, "v", "velocidad v (m/s)")
                     r = parse_float(request.form, "r", "distancia r (m)")
                     ang = parse_float(request.form, "ang", "ángulo θ entre v y r (°)")
@@ -125,7 +126,7 @@ def index():
 
                 elif incognita == "r":
                     B = parse_float(request.form, "B", "campo B (T)")
-                    q = parse_float(request.form, "q", "carga q (C)")
+                    q = parse_float(request.form, "q_biot", "carga q (C)")
                     v = parse_float(request.form, "v", "velocidad v (m/s)")
                     ang = parse_float(request.form, "ang", "ángulo θ (°)")
                     num = MU_0 * abs(q) * v * abs(math.sin(math.radians(ang)))
@@ -137,7 +138,7 @@ def index():
 
                 elif incognita == "v":
                     B = parse_float(request.form, "B", "campo B (T)")
-                    q = parse_float(request.form, "q", "carga q (C)")
+                    q = parse_float(request.form, "q_biot", "carga q (C)")
                     r = parse_float(request.form, "r", "distancia r (m)")
                     ang = parse_float(request.form, "ang", "ángulo θ (°)")
                     denom = abs(q) * abs(math.sin(math.radians(ang)))
@@ -147,50 +148,7 @@ def index():
                     resultado = f"v = {val:.4e} m/s"
                     detalle = f"v = (4π · {B} · {r}²) / (μ₀ · |{q}| · |sin({ang}°)|)"
 
-            #  4. ALAMBRE RECTO LARGO (BIOT-SAVART / AMPÈRE): B = (mu_0 * I) / (2 * pi * r) 
-            elif tema == "alambre_largo":
-                if incognita == "B":
-                    I = parse_float(request.form, "I", "corriente I (A)")
-                    r = parse_float(request.form, "r", "distancia r (m)")
-                    if r <= 0:
-                        raise ValueError("La distancia r debe ser mayor que 0.")
-                    val = (MU_0 * I) / (2 * math.pi * r)
-                    resultado = f"B = {val:.4e} T"
-                    detalle = f"B = (μ₀ · {I}) / (2π · {r})"
-
-                elif incognita == "I":
-                    B = parse_float(request.form, "B", "campo B (T)")
-                    r = parse_float(request.form, "r", "distancia r (m)")
-                    if r <= 0:
-                        raise ValueError("La distancia r debe ser mayor que 0.")
-                    val = (2 * math.pi * r * B) / MU_0
-                    resultado = f"I = {val:.4e} A"
-                    detalle = f"I = (2π · {r} · {B}) / μ₀"
-
-                elif incognita == "r":
-                    B = parse_float(request.form, "B", "campo B (T)")
-                    I = parse_float(request.form, "I", "corriente I (A)")
-                    if B == 0:
-                        raise ValueError("El campo B no puede ser 0 para despejar r.")
-                    val = abs((MU_0 * I) / (2 * math.pi * B))
-                    resultado = f"r = {val:.4e} m"
-                    detalle = f"r = (μ₀ · |{I}|) / (2π · |{B}|)"
-
-            # 5. ESPIRA CIRCULAR EN SU EJE: B = (mu_0 * N * I * R^2) / (2 * (R^2 + z^2)^(3/2)) 
-            elif tema == "espira_eje":
-                N = parse_float(request.form, "N", "número de espiras N")
-                I = parse_float(request.form, "I", "corriente I (A)")
-                R = parse_float(request.form, "R", "radio R (m)")
-                z = parse_float(request.form, "z", "distancia axial z (m)")
-                if R <= 0:
-                    raise ValueError("El radio R debe ser mayor que 0.")
-                if N <= 0:
-                    raise ValueError("El número de espiras N debe ser mayor que 0.")
-                val = (MU_0 * N * I * (R**2)) / (2 * ((R**2 + z**2) ** 1.5))
-                resultado = f"B = {val:.4e} T"
-                detalle = f"B = (μ₀ · {N} · {I} · {R}²) / [2 · ({R}² + {z}²)^(3/2)]"
-
-            # --- 6. LEY DE FARADAY (FEM MEDIA): |ε| = N * |ΔΦ| / Δt ---
+            # --- 4. LEY DE FARADAY (FEM MEDIA): |ε| = N * |ΔΦ| / Δt ---
             elif tema == "faraday":
                 if incognita == "eps":
                     N = parse_float(request.form, "N", "número de espiras N")
@@ -221,6 +179,9 @@ def index():
                     val = (N * abs(dphi)) / abs(eps)
                     resultado = f"Δt = {val:.4e} s"
                     detalle = f"Δt = ({N} · |{dphi}|) / |{eps}|"
+
+            else:
+                raise ValueError("El tema seleccionado no es válido.")
 
         except ValueError as exc:
             error = str(exc)
