@@ -2,19 +2,64 @@
 {% block title %}Sobre Nosotros — Magnetismo{% endblock %}
 
 {% block content %}
-<div class="card">
-    <h1>Sobre Nosotros y Justificación del Proyecto</h1>
-    <h2>Justificación</h2>
-    <p>
-        En los cursos de Electromagnetismo y Magnetismo, resolver problemas implica no solo recordar fórmulas, sino entender cómo se relacionan las magnitudes físicas y despejar distintas incógnitas según el enunciado (fuerza, velocidad, campo magnético, distancia, corriente, flujo o FEM inducida).
-    </p>
-    <p>
-        Esta aplicación web reúne en un solo lugar una calculadora interactiva con despeje de variables y un resumen teórico de referencia, facilitando el estudio, la comprobación de ejercicios y el acceso abierto a través de GitHub.
+<div class="card" style="max-width: 760px; margin: 0 auto;">
+    <h1>Sobre el Proyecto</h1>
+    <p style="color: var(--muted); margin-top: -6px; line-height: 1.65;">
+        Somos <strong>Ruby Pinilla</strong>, <strong>Yina Rodríguez</strong>, <strong>Laura Portillo</strong> y <strong>Emily Ballesteros</strong>, y desarrollamos esta calculadora gratuita y de código abierto como proyecto final de <strong>Electricidad y Magnetismo</strong>. Nuestro objetivo es brindar un apoyo digital claro y accesible para verificar resultados y acompañar el estudio del magnetismo sin sustituir el razonamiento físico ni el procedimiento matemático.
     </p>
 
-    <h2>Preguntas</h2>
-    <p>
-    ¿Para qué?
-    </p>
+    <hr style="border: none; border-top: 1px solid rgba(0, 0, 0, 0.08); margin: 24px 0;">
+
+    <h2 style="margin-bottom: 16px;">Preguntas Clave</h2>
+
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div class="card" style="padding: 18px 20px; box-shadow: none; border: 1px solid rgba(0, 0, 0, 0.08);">
+            <h3 style="margin: 0 0 8px 0; font-size: 1.08rem;">¿Qué fenómenos del electromagnetismo abordamos?</h3>
+            <p style="margin: 0; line-height: 1.65; color: var(--muted);">
+                Trabajamos temas centrales del magnetismo —como la <strong>Fuerza de Lorentz</strong> en magnitud y en forma vectorial 3D, el campo magnético por <strong>Biot-Savart</strong> (carga puntual) y la fuerza electromotriz media de la <strong>Ley de Faraday</strong>—. Aunque se apoyan en fórmulas breves, exigen cuidar despejes, unidades, ángulos y notación científica, donde un pequeño descuido puede alterar el resultado final.
+            </p>
+        </div>
+
+        <div class="card" style="padding: 18px 20px; box-shadow: none; border: 1px solid rgba(0, 0, 0, 0.08);">
+            <h3 style="margin: 0 0 8px 0; font-size: 1.08rem;">¿Dónde y cuándo se puede utilizar?</h3>
+            <p style="margin: 0; line-height: 1.65; color: var(--muted);">
+                Surge dentro del curso de <strong>Electromagnetismo</strong> como herramienta de apoyo académico tanto dentro como fuera del aula. Puedes utilizarla al resolver talleres o tareas en casa, repasar para parciales o comprobar tus cálculos durante el estudio autónomo.
+            </p>
+        </div>
+
+        <div class="card" style="padding: 18px 20px; box-shadow: none; border: 1px solid rgba(0, 0, 0, 0.08);">
+            <h3 style="margin: 0 0 8px 0; font-size: 1.08rem;">¿Por qué y para qué realizamos este proyecto?</h3>
+            <p style="margin: 0; line-height: 1.65; color: var(--muted);">
+                Al estudiar magnetismo es frecuente cometer errores operativos en potencias de diez, conversiones de unidades, ángulos o despejes sin notarlo hasta revisar tarde. Creamos esta alternativa abierta y gratuita para <strong>verificar cálculos con rapidez</strong>, detectar tropiezos operativos y fortalecer el criterio físico.
+            </p>
+        </div>
+
+        <div class="card" style="padding: 18px 20px; box-shadow: none; border: 1px solid rgba(0, 0, 0, 0.08);">
+            <h3 style="margin: 0 0 8px 0; font-size: 1.08rem;">¿Quiénes pueden aprovecharla?</h3>
+            <p style="margin: 0; line-height: 1.65; color: var(--muted);">
+                Está dirigida a estudiantes de bachillerato y de los primeros semestres de ciencias o ingeniería, docentes que deseen apoyar o verificar ejercicios en clase, y cualquier persona interesada en el estudio del electromagnetismo.
+            </p>
+        </div>
+
+        <div class="card" style="padding: 18px 20px; box-shadow: none; border: 1px solid rgba(0, 0, 0, 0.08);">
+            <h3 style="margin: 0 0 8px 0; font-size: 1.08rem;">¿Cómo lo implementamos y validamos?</h3>
+            <p style="margin: 0 0 10px 0; line-height: 1.65; color: var(--muted);">
+                Organizamos el desarrollo en cinco fases para asegurar claridad y confiabilidad:
+            </p>
+            <ul style="margin: 0; padding-left: 20px; line-height: 1.65; color: var(--muted);">
+                <li><strong>Alcance y diseño:</strong> selección de modelos, variables y unidades, diseño de la interfaz interactiva, validación de entradas, mensajes de error y manejo de constantes.</li>
+                <li><strong>Construcción, pruebas y socialización:</strong> programación de las funciones de cálculo, contraste frente a cálculos manuales y ejercicios de referencia, corrección de fallos y presentación en clase.</li>
+            </ul>
+        </div>
+
+        <div class="card" style="padding: 18px 20px; box-shadow: none; border: 1px solid rgba(0, 0, 0, 0.08);">
+            <h3 style="margin: 0 0 8px 0; font-size: 1.08rem;">¿Cómo se utiliza la calculadora?</h3>
+            <ol style="margin: 0; padding-left: 20px; line-height: 1.65; color: var(--muted);">
+                <li>Elige el <strong>Tema / Ecuación</strong> y la <strong>Variable a hallar</strong> (cuando aplique).</li>
+                <li>Completa los campos numéricos o en notación científica (como <code>1.6e-19</code>) respetando las unidades.</li>
+                <li>Haz clic en <strong>Calcular</strong> para ver el resultado y el detalle de la operación.</li>
+            </ol>
+        </div>
+    </div>
 </div>
 {% endblock %}
