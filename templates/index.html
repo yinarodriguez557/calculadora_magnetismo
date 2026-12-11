@@ -10,7 +10,7 @@
 
     <form method="POST" id="calcForm">
         <label for="tema">Tema / Ecuación:</label>
-        <select name="tema" id="tema" onchange="actualizarFormulario()">
+        <select name="tema" id="tema" onchange="alCambiarTema()">
             <option value="lorentz_magnitud" {% if tema == 'lorentz_magnitud' %}selected{% endif %}>
                 Fuerza de Lorentz — Magnitud (F = |q| v B sin θ)
             </option>
@@ -19,12 +19,6 @@
             </option>
             <option value="biot_carga" {% if tema == 'biot_carga' %}selected{% endif %}>
                 Biot-Savart — Carga puntual (B = μ₀|q|v sin θ / 4πr²)
-            </option>
-            <option value="alambre_largo" {% if tema == 'alambre_largo' %}selected{% endif %}>
-                Alambre recto largo — Biot-Savart / Ampère (B = μ₀I / 2πr)
-            </option>
-            <option value="espira_eje" {% if tema == 'espira_eje' %}selected{% endif %}>
-                Espira circular — Campo en su eje (B = μ₀NIR² / 2(R²+z²)^(3/2))
             </option>
             <option value="faraday" {% if tema == 'faraday' %}selected{% endif %}>
                 Ley de Faraday — FEM media (|ε| = N |ΔΦ| / Δt)
@@ -44,7 +38,7 @@
                     <input type="number" step="any" name="F" value="{{ valores.get('F', '') }}" placeholder="Ej: 1.6e-13">
                 </div>
                 <div class="campo-var" data-var="q">
-                    <label>Carga q (C):</label>
+                    <label>Carga q (C) — Magnitud:</label>
                     <input type="number" step="any" name="q" value="{{ valores.get('q', '') }}" placeholder="Ej: 1.6e-19">
                 </div>
                 <div class="campo-var" data-var="v">
@@ -64,19 +58,19 @@
 
         <!-- 2. Lorentz Vectorial 3D -->
         <div id="form-lorentz_vector" class="bloque-tema" style="display:none;">
-            <label>Carga q (C):</label>
-            <input type="number" step="any" name="q" value="{{ valores.get('q', '') }}" placeholder="Ej: -1.24e-8">
+            <label>Carga q (C) — Vectorial:</label>
+            <input type="number" step="any" name="q_vec" value="{{ valores.get('q_vec', '') }}" placeholder="Ej: -1.24e-8">
 
-            <label>Velocidad v (m/s) en componentes î, ĵ, k̂:</label>
+            <label>Velocidad v (m/s) en componentes î, ĵ, k̂:</label>
             <div class="grid-3">
-                <input type="number" step="any" name="vx" value="{{ valores.get('vx', '') }}" placeholder="vx (î)">
+                <input type="number" step="any" name="vx" value="{{ valores.get('vx', '') }}" placeholder="vx (î)">
                 <input type="number" step="any" name="vy" value="{{ valores.get('vy', '') }}" placeholder="vy (ĵ)">
                 <input type="number" step="any" name="vz" value="{{ valores.get('vz', '0') }}" placeholder="vz (k̂)">
             </div>
 
-            <label>Campo magnético B (T) en componentes î, ĵ, k̂:</label>
+            <label>Campo magnético B (T) en componentes î, ĵ, k̂:</label>
             <div class="grid-3">
-                <input type="number" step="any" name="bx" value="{{ valores.get('bx', '') }}" placeholder="Bx (î)">
+                <input type="number" step="any" name="bx" value="{{ valores.get('bx', '') }}" placeholder="Bx (î)">
                 <input type="number" step="any" name="by" value="{{ valores.get('by', '0') }}" placeholder="By (ĵ)">
                 <input type="number" step="any" name="bz" value="{{ valores.get('bz', '0') }}" placeholder="Bz (k̂)">
             </div>
@@ -89,9 +83,9 @@
                     <label>Campo magnético B (T):</label>
                     <input type="number" step="any" name="B" value="{{ valores.get('B', '') }}" placeholder="Ej: 1e-12">
                 </div>
-                <div class="campo-var" data-var="q">
-                    <label>Carga q (C):</label>
-                    <input type="number" step="any" name="q" value="{{ valores.get('q', '') }}" placeholder="Ej: 1.6e-19">
+                <div class="campo-var" data-var="q_biot">
+                    <label>Carga q (C) — Biot-Savart:</label>
+                    <input type="number" step="any" name="q_biot" value="{{ valores.get('q_biot', '') }}" placeholder="Ej: 1.6e-19">
                 </div>
                 <div class="campo-var" data-var="v">
                     <label>Velocidad v (m/s):</label>
@@ -108,47 +102,7 @@
             </div>
         </div>
 
-        <!-- 4. Alambre Recto Largo -->
-        <div id="form-alambre_largo" class="bloque-tema" style="display:none;">
-            <div class="grid-2">
-                <div class="campo-var" data-var="B">
-                    <label>Campo magnético B (T):</label>
-                    <input type="number" step="any" name="B" value="{{ valores.get('B', '') }}" placeholder="Ej: 4e-5">
-                </div>
-                <div class="campo-var" data-var="I">
-                    <label>Corriente I (A):</label>
-                    <input type="number" step="any" name="I" value="{{ valores.get('I', '') }}" placeholder="Ej: 10">
-                </div>
-                <div class="campo-var" data-var="r">
-                    <label>Distancia radial r (m):</label>
-                    <input type="number" step="any" name="r" value="{{ valores.get('r', '') }}" placeholder="Ej: 0.05">
-                </div>
-            </div>
-        </div>
-
-        <!-- 5. Espira Circular en su Eje -->
-        <div id="form-espira_eje" class="bloque-tema" style="display:none;">
-            <div class="grid-2">
-                <div>
-                    <label>Número de espiras N:</label>
-                    <input type="number" step="any" name="N" value="{{ valores.get('N', '1') }}" placeholder="Ej: 1">
-                </div>
-                <div>
-                    <label>Corriente I (A):</label>
-                    <input type="number" step="any" name="I" value="{{ valores.get('I', '') }}" placeholder="Ej: 3">
-                </div>
-                <div>
-                    <label>Radio R (m):</label>
-                    <input type="number" step="any" name="R" value="{{ valores.get('R', '') }}" placeholder="Ej: 0.1">
-                </div>
-                <div>
-                    <label>Distancia axial z (m):</label>
-                    <input type="number" step="any" name="z" value="{{ valores.get('z', '0') }}" placeholder="0 en el centro">
-                </div>
-            </div>
-        </div>
-
-        <!-- 6. Ley de Faraday -->
+        <!-- 4. Ley de Faraday -->
         <div id="form-faraday" class="bloque-tema" style="display:none;">
             <div class="grid-2">
                 <div class="campo-var" data-var="eps">
@@ -201,11 +155,6 @@
             { val: "r", txt: "Distancia (r)" },
             { val: "v", txt: "Rapidez (v)" }
         ],
-        alambre_largo: [
-            { val: "B", txt: "Campo magnético (B)" },
-            { val: "I", txt: "Corriente (I)" },
-            { val: "r", txt: "Distancia (r)" }
-        ],
         faraday: [
             { val: "eps", txt: "FEM inducida (|ε|)" },
             { val: "dphi", txt: "Cambio de flujo (|ΔΦ|)" },
@@ -214,18 +163,43 @@
     };
 
     const incognitaInicial = "{{ incognita }}";
+    let usarIncognitaInicial = true;
+
+    function establecerEstadoBloque(bloque, habilitado) {
+        if (!bloque) return;
+        bloque.querySelectorAll("input, select, textarea").forEach(el => {
+            el.disabled = !habilitado;
+        });
+    }
+
+    function alCambiarTema() {
+        usarIncognitaInicial = false;
+        const selectInc = document.getElementById("incognita");
+        selectInc.value = "";
+        actualizarFormulario();
+    }
 
     function actualizarFormulario() {
         const tema = document.getElementById("tema").value;
-        document.querySelectorAll(".bloque-tema").forEach(el => el.style.display = "none");
-        document.getElementById("form-" + tema).style.display = "block";
+
+        document.querySelectorAll(".bloque-tema").forEach(el => {
+            el.style.display = "none";
+            establecerEstadoBloque(el, false);
+        });
+
+        const bloqueActivo = document.getElementById("form-" + tema);
+        if (bloqueActivo) {
+            bloqueActivo.style.display = "block";
+            establecerEstadoBloque(bloqueActivo, true);
+        }
 
         const bloqueInc = document.getElementById("bloque-incognita");
         const selectInc = document.getElementById("incognita");
 
         if (opcionesPorTema[tema]) {
             bloqueInc.style.display = "block";
-            const previa = selectInc.value || incognitaInicial;
+            selectInc.disabled = false;
+            const previa = selectInc.value || (usarIncognitaInicial ? incognitaInicial : "");
             selectInc.innerHTML = "";
             opcionesPorTema[tema].forEach(op => {
                 const opt = document.createElement("option");
@@ -236,6 +210,7 @@
             });
         } else {
             bloqueInc.style.display = "none";
+            selectInc.disabled = true;
         }
 
         actualizarCampos();
